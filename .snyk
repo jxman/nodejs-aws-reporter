@@ -1,0 +1,16 @@
+# Snyk policy: accepted findings. Review before they expire (issue #16).
+version: v1.25.0
+ignore:
+  SNYK-CC-TF-55:
+    - 'template.yaml > [DocId: 0] > Resources > ReportNotificationsTopic > Properties > KmsMasterKeyId':
+        reason: SNS encryption removed to cut KMS cost (issue #10). Messages hold operational report details only.
+        expires: 2027-06-20T00:00:00.000Z
+  SNYK-CC-AWS-422:
+    - 'template.yaml > [DocId: 0] > Resources[ReportNotificationsTopic] > Properties > KmsMasterKeyId':
+        reason: No customer managed key, to cut KMS cost (issue #10).
+        expires: 2027-06-20T00:00:00.000Z
+  SNYK-CC-AWS-415:
+    - 'template.yaml > [DocId: 0] > Resources[ReportGeneratorLogGroup] > Properties > KmsKeyId':
+        reason: Log group uses default CloudWatch Logs encryption, to cut KMS cost (issue #10).
+        expires: 2027-06-20T00:00:00.000Z
+patch: {}

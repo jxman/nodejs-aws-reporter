@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Raised the `glob` and `minimatch` overrides to clear 4 moderate alerts (#15)
+- Synced the deploy role policy in `scripts/setup-oidc.sh` with the live policy (#14)
+- Recorded time-limited Snyk ignores for the intentionally unencrypted SNS topic and log group (#16)
 - Removed customer-managed KMS encryption from the SNS topic and Lambda log group to cut cost; logs use default CloudWatch Logs encryption and the topic is unencrypted (#10)
 - Upgraded the Lambda runtime and CI from Node.js 22 to Node.js 24
 - The post-deploy test now fails the workflow on a Lambda error or non-200 response
