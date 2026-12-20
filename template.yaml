@@ -47,6 +47,10 @@ Resources:
   # KMS Key for SNS Topic and CloudWatch Logs Encryption
   SNSEncryptionKey:
     Type: AWS::KMS::Key
+    # No longer used by any resource. Kept until logs written with it expire (30 days),
+    # then remove the key and alias and schedule key deletion (issue #10).
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       Description: KMS key for encrypting SNS topic notifications and CloudWatch Logs
       EnableKeyRotation: true
@@ -137,7 +141,6 @@ Resources:
     Properties:
       TopicName: aws-service-report-notifications
       DisplayName: AWS Service Report Notifications
-      KmsMasterKeyId: !Ref SNSEncryptionKey
       Tags:
         - Key: Name
           Value: aws-service-report-notifications
@@ -212,12 +215,6 @@ Resources:
               Action:
                 - sns:Publish
               Resource: !Ref ReportNotificationsTopic
-            # KMS Access (SNS Encryption)
-            - Effect: Allow
-              Action:
-                - kms:Decrypt
-                - kms:GenerateDataKey
-              Resource: !GetAtt SNSEncryptionKey.Arn
             # CloudWatch Logs (Basic Execution)
             - Effect: Allow
               Action:
@@ -258,7 +255,6 @@ Resources:
     Properties:
       LogGroupName: !Sub /aws/lambda/${ReportGeneratorFunction}
       RetentionInDays: 30
-      KmsKeyId: !GetAtt SNSEncryptionKey.Arn
       Tags:
         - Key: Name
           Value: /aws/lambda/aws-service-report-generator
@@ -366,16 +362,6 @@ Outputs:
     Value: !Ref ReportNotificationsTopic
     Export:
       Name: aws-service-report-notifications-topic-arn
-
-  SNSEncryptionKeyArn:
-    Description: ARN of the KMS key used for SNS topic encryption
-    Value: !GetAtt SNSEncryptionKey.Arn
-    Export:
-      Name: aws-service-report-sns-encryption-key-arn
-
-  SNSEncryptionKeyId:
-    Description: ID of the KMS key used for SNS topic encryption
-    Value: !Ref SNSEncryptionKey
 
   LatestReportS3Path:
     Description: S3 path to the latest report

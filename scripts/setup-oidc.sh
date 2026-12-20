@@ -336,6 +336,8 @@ create_iam_policy() {
         "logs:DeleteRetentionPolicy",
         "logs:TagLogGroup",
         "logs:UntagLogGroup",
+        "logs:AssociateKmsKey",
+        "logs:DisassociateKmsKey",
         "logs:ListTagsForResource",
         "logs:ListTagsLogGroup"
       ],

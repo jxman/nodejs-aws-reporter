@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Removed customer-managed KMS encryption from the SNS topic and Lambda log group to cut cost; logs use default CloudWatch Logs encryption and the topic is unencrypted (#10)
 - Upgraded the Lambda runtime and CI from Node.js 22 to Node.js 24
 - The post-deploy test now fails the workflow on a Lambda error or non-200 response
 
