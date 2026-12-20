@@ -244,7 +244,7 @@ The deployment workflow triggers on:
 Runs on all triggers (push, PR, manual):
 
 1. Checkout code
-2. Setup Node.js 22
+2. Setup Node.js 24
 3. Install dependencies
 4. Run ESLint linting
 5. Run tests (if available)

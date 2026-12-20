@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Upgraded the Lambda runtime and CI from Node.js 22 to Node.js 24
+- The post-deploy test now fails the workflow on a Lambda error or non-200 response
+
 ### Fixed
 - Fixed CloudFormation output key name in GitHub Actions workflow to correctly retrieve Lambda function name for automated testing
 
