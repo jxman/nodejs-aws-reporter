@@ -257,25 +257,25 @@ create_iam_policy() {
       "Action": [
         "s3:CreateBucket",
         "s3:DeleteBucket",
-        "s3:ListBucket",
         "s3:GetBucketLocation",
+        "s3:GetBucketVersioning",
+        "s3:PutBucketVersioning",
         "s3:GetBucketPolicy",
         "s3:PutBucketPolicy",
         "s3:DeleteBucketPolicy",
-        "s3:GetBucketVersioning",
-        "s3:PutBucketVersioning",
-        "s3:GetBucketNotification",
-        "s3:PutBucketNotification",
-        "s3:GetObject",
         "s3:PutObject",
+        "s3:GetObject",
         "s3:DeleteObject",
+        "s3:ListBucket",
         "s3:GetObjectVersion",
-        "s3:DeleteObjectVersion",
-        "s3:ListBucketVersions"
+        "s3:PutBucketTagging",
+        "s3:GetBucketTagging",
+        "s3:PutObjectTagging",
+        "s3:GetObjectTagging"
       ],
       "Resource": [
-        "arn:aws:s3:::aws-sam-cli-managed-default-samclisourcebucket-*",
-        "arn:aws:s3:::aws-sam-cli-managed-default-samclisourcebucket-*/*",
+        "arn:aws:s3:::aws-sam-cli-managed-default-*",
+        "arn:aws:s3:::aws-sam-cli-managed-default-*/*",
         "arn:aws:s3:::aws-data-fetcher-output",
         "arn:aws:s3:::aws-data-fetcher-output/*"
       ]
@@ -336,10 +336,10 @@ create_iam_policy() {
         "logs:DeleteRetentionPolicy",
         "logs:TagLogGroup",
         "logs:UntagLogGroup",
-        "logs:AssociateKmsKey",
-        "logs:DisassociateKmsKey",
         "logs:ListTagsForResource",
-        "logs:ListTagsLogGroup"
+        "logs:ListTagsLogGroup",
+        "logs:AssociateKmsKey",
+        "logs:DisassociateKmsKey"
       ],
       "Resource": "arn:aws:logs:${AWS_REGION}:${AWS_ACCOUNT_ID}:log-group:/aws/lambda/aws-service-report-generator*"
     },
@@ -379,9 +379,7 @@ create_iam_policy() {
         "iam:DeletePolicy",
         "iam:GetPolicy",
         "iam:GetPolicyVersion",
-        "iam:ListPolicyVersions",
-        "iam:CreatePolicyVersion",
-        "iam:DeletePolicyVersion"
+        "iam:ListPolicyVersions"
       ],
       "Resource": "arn:aws:iam::${AWS_ACCOUNT_ID}:policy/aws-service-report-*"
     }
