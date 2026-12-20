@@ -1,0 +1,17 @@
+{
+  "name": "aws-services-reporter-tooling",
+  "private": true,
+  "description": "Git hook tooling only. The Lambda package lives in src/.",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1"
+  },
+  "lint-staged": {
+    "src/**/*.js": "src/node_modules/.bin/eslint -c src/eslint.config.js --fix"
+  }
+}
